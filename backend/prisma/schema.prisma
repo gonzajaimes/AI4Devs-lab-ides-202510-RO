@@ -18,3 +18,40 @@ model User {
   email String  @unique
   name  String?
 }
+
+/// Modelo Candidate para el sistema ATS (Applicant Tracking System).
+/// Requerimientos:
+/// - id: Int, autoincrement, primary key
+/// - firstName: String (required)
+/// - lastName: String (required)
+/// - email: String (required, unique)
+/// - phone: String?
+/// - address: String?
+/// - education: String?
+/// - experience: String?
+/// - cvUrl: String? (URL o path al archivo PDF/DOCX)
+/// - createdAt: DateTime @default(now())
+/// - updatedAt: DateTime @updatedAt
+model Candidate {
+  id         Int      @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  email      String   @unique
+  phone      String?
+  address    String?
+  education  String?
+  experience String?
+  cvUrl      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+// COMANDOS ÚTILES
+// 1) Generar la migración (crear el SQL de migración sin aplicarla inmediatamente):
+//    npx prisma migrate dev --name create_candidate_model --create-only
+// 2) Aplicar la migración en desarrollo (crea y aplica si no existe):
+//    npx prisma migrate dev --name create_candidate_model
+//    (en producción use: `npx prisma migrate deploy`)
+// 3) Regenerar Prisma Client (después de cambiar el esquema o aplicar migraciones):
+//    npx prisma generate
+// Nota: Ejecuta los comandos desde el directorio `backend` o ajusta la ruta.
