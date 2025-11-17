@@ -1,46 +1,279 @@
-# Getting Started with Create React App
+# Frontend - LTI ATS
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación frontend del Sistema de Seguimiento de Talento (ATS), desarrollada con React y TypeScript.
 
-## Available Scripts
+## 🎯 Características
 
-In the project directory, you can run:
+- ✅ Dashboard principal del reclutador
+- ✅ Formulario completo de candidatos con validación
+- ✅ Subida de archivos CV (PDF/DOCX)
+- ✅ Validación en tiempo real
+- ✅ Manejo de estados (loading, success, error)
+- ✅ Diseño responsive
+- ✅ Navegación con React Router
+
+## 📦 Instalación
+
+```bash
+npm install
+```
+
+## 🚀 Comandos Disponibles
 
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Inicia la aplicación en modo desarrollo.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+La página se recargará automáticamente cuando hagas cambios.
+También verás errores de lint en la consola.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Crea una versión optimizada para producción en la carpeta `build`.
+El build está minificado y listo para deployment.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### `npm test`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Ejecuta los tests en modo interactivo.
 
-### `npm run eject`
+## 🗂️ Estructura del Proyecto
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+src/
+├── App.tsx              # Componente principal + Router
+├── App.css             # Estilos del Dashboard
+├── index.tsx           # Punto de entrada
+├── pages/              # Páginas de la aplicación
+│   ├── AddCandidate.tsx    # Formulario de candidatos
+│   └── AddCandidate.css    # Estilos del formulario
+└── ...
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🎨 Componentes Principales
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Dashboard (App.tsx)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Página principal del sistema que muestra:
+- Header con branding
+- Botón principal "Añadir Candidato"
+- Navegación a la página de formulario
 
-## Learn More
+**Ruta:** `/`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### AddCandidate
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Formulario completo para añadir candidatos con:
+
+**Campos obligatorios:**
+- firstName (Nombre)
+- lastName (Apellido)  
+- email (Email con validación)
+
+**Campos opcionales:**
+- phone (Teléfono)
+- address (Dirección)
+- education (Educación - textarea)
+- experience (Experiencia - textarea)
+- cvFile (Archivo CV - PDF/DOCX)
+
+**Validaciones:**
+- Campos obligatorios
+- Formato de email
+- Tipo de archivo (solo PDF/DOCX)
+
+**Estados:**
+- Loading durante envío
+- Success con mensaje verde
+- Error con mensaje rojo
+- Validación en tiempo real
+
+**Ruta:** `/add-candidate`
+
+## 🔌 Integración con Backend
+
+La aplicación se conecta al backend en `http://localhost:3010`
+
+### Endpoint utilizado
+
+**POST** `/api/candidates`
+- Content-Type: `multipart/form-data`
+- Envía FormData con todos los campos del candidato
+- Incluye archivo CV si fue seleccionado
+
+### Manejo de Respuestas
+
+**Éxito (201):**
+```json
+{
+  "status": "success",
+  "message": "Candidato creado exitosamente",
+  "data": { ... }
+}
+```
+
+**Error (400/500):**
+```json
+{
+  "status": "error",
+  "message": "Descripción del error"
+}
+```
+
+## 🎨 Estilos
+
+### Paleta de Colores
+
+- **Primary:** `#007bff` (Azul)
+- **Success:** `#d4edda` (Verde claro)
+- **Error:** `#f8d7da` (Rojo claro)
+- **Background:** `#f5f5f5` (Gris claro)
+
+### Diseño Responsive
+
+- **Desktop:** Grid de 2 columnas para campos
+- **Tablet/Mobile:** Columna única, botones full-width
+- **Breakpoint:** 768px
+
+## 📱 Navegación
+
+La aplicación usa React Router DOM v6:
+
+```typescript
+<Routes>
+  <Route path="/" element={<Dashboard />} />
+  <Route path="/add-candidate" element={<AddCandidate />} />
+</Routes>
+```
+
+## 🧪 Testing
+
+```bash
+# Ejecutar tests
+npm test
+
+# Con coverage
+npm test -- --coverage
+```
+
+## 🔧 Configuración
+
+### Variables de Entorno
+
+No se requieren variables de entorno específicas. La URL del backend está hardcodeada en el código por simplicidad en desarrollo.
+
+Para producción, considera crear un archivo `.env`:
+
+```env
+REACT_APP_API_URL=https://tu-backend.com
+```
+
+Y usar:
+```typescript
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:3010';
+```
+
+## 📝 Notas de Desarrollo
+
+### TypeScript
+
+El proyecto usa TypeScript con configuración estricta. Todos los componentes están tipados.
+
+**Interfaces principales:**
+
+```typescript
+interface FormData {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  address: string;
+  education: string;
+  experience: string;
+  cvFile: File | null;
+}
+
+interface FormErrors {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  cvFile?: string;
+}
+```
+
+### Hooks Utilizados
+
+- `useState` - Manejo de estado del formulario
+- `FormEvent` - Tipado de eventos
+- `ChangeEvent` - Tipado de cambios en inputs
+
+### Validaciones
+
+Validaciones implementadas en el frontend:
+
+1. **Campos obligatorios:** firstName, lastName, email
+2. **Email válido:** Regex `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`
+3. **Archivo válido:** Solo `.pdf`, `.doc`, `.docx`
+
+## 🐛 Solución de Problemas
+
+### Puerto 3000 ocupado
+
+```bash
+# macOS/Linux
+lsof -ti:3000 | xargs kill -9
+
+# O usar otro puerto
+PORT=3001 npm start
+```
+
+### Error de CORS
+
+El backend debe tener CORS configurado para `http://localhost:3000`
+
+### Error de conexión al backend
+
+Verificar que:
+1. El backend esté corriendo en `localhost:3010`
+2. PostgreSQL esté iniciado
+3. No haya firewall bloqueando
+
+## 📚 Recursos
+
+- [Create React App Documentation](https://create-react-app.dev/)
+- [React Documentation](https://reactjs.org/)
+- [React Router Documentation](https://reactrouter.com/)
+- [TypeScript Documentation](https://www.typescriptlang.org/)
+
+## 🚢 Deployment
+
+### Build para Producción
+
+```bash
+npm run build
+```
+
+Esto crea una carpeta `build/` con archivos estáticos optimizados.
+
+### Opciones de Hosting
+
+- **Vercel** (recomendado para React)
+- **Netlify**
+- **GitHub Pages**
+- **AWS S3 + CloudFront**
+
+### Configuración para Producción
+
+Asegúrate de:
+1. Actualizar la URL del backend en el código
+2. Configurar variables de entorno
+3. Habilitar HTTPS
+4. Configurar CORS en el backend para el dominio de producción
+
+## 👥 Contribuir
+
+Ver el README principal del proyecto para instrucciones de contribución.
+
+## 📄 Licencia
+
+Este proyecto es parte del sistema LTI ATS. Ver LICENSE.md en la raíz del proyecto.

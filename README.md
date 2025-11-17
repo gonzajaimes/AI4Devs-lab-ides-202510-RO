@@ -1,103 +1,362 @@
-# EN
-# LTI - Talent Tracking System
+# LTI - Sistema de Seguimiento de Talento (ATS)
 
-This project is a full-stack application with a React frontend and an Express backend using Prisma as an ORM. The frontend is initiated with Create React App, and the backend is written in TypeScript.
+Sistema completo de gestión de candidatos (Applicant Tracking System) desarrollado con React, Express, TypeScript, Prisma y PostgreSQL.
 
-## Directory and File Explanation
+## 📋 Características
 
-- `backend/`: Contains the server-side code written in Node.js.
-  - `src/`: Contains the source code for the backend.
-    - `index.ts`:  The entry point for the backend server.
-  - `prisma/`: Contains the Prisma schema file for ORM.
-  - `tsconfig.json`: TypeScript configuration file.
-  - `.env`: Contains the environment variables.
-- `frontend/`: Contains the client-side code written in React.
-  - `src/`: Contains the source code for the frontend.
-  - `public/`: Contains static files such as the HTML file and images.
-  - `build/`: Contains the production-ready build of the frontend.
-- `docker-compose.yml`: Contains the Docker Compose configuration to manage your application's services.
-- `README.md`: This file contains information about the project and instructions on how to run it.
+- ✅ Gestión completa de candidatos
+- ✅ Formulario con validación de datos
+- ✅ Subida de archivos CV (PDF/DOCX)
+- ✅ Almacenamiento en base de datos PostgreSQL
+- ✅ API RESTful con Express y TypeScript
+- ✅ Manejo robusto de errores
+- ✅ Interfaz responsive y moderna
 
-## Project Structure
+## 🏗️ Estructura del Proyecto
 
-The project is divided into two main directories: `frontend` and `backend`.
+```
+├── backend/                 # Servidor Express + TypeScript
+│   ├── src/
+│   │   ├── index.ts        # Punto de entrada del servidor
+│   │   ├── routes/         # Rutas de la API
+│   │   │   └── candidates.routes.ts
+│   │   ├── controllers/    # Controladores (vacío por ahora)
+│   │   └── middleware/     # Middleware personalizado
+│   │       └── errorHandler.ts
+│   ├── prisma/
+│   │   ├── schema.prisma   # Esquema de base de datos
+│   │   └── migrations/     # Migraciones de BD
+│   ├── uploads/            # Archivos CV subidos
+│   └── .env                # Variables de entorno
+│
+├── frontend/               # Aplicación React + TypeScript
+│   ├── src/
+│   │   ├── App.tsx        # Componente principal con rutas
+│   │   ├── pages/         # Páginas de la aplicación
+│   │   │   ├── AddCandidate.tsx
+│   │   │   └── AddCandidate.css
+│   │   └── ...
+│   └── public/
+│
+└── docker-compose.yml     # Configuración de Docker para PostgreSQL
+```
 
-### Frontend
+## 🚀 Inicio Rápido
 
-The frontend is a React application, and its main files are located in the `src` directory. The `public` directory contains static assets, and the build directory contains the production `build` of the application.
+### Prerrequisitos
 
-### Backend
+- Node.js (v14 o superior)
+- Docker y Docker Compose
+- npm o yarn
 
-El backend es una aplicación Express escrita en TypeScript.
-- The `src` directory contains the source code
-- The `prisma` directory contains the Prisma schema.
+### 1. Clonar el repositorio
 
-## First steps
+```bash
+git clone <url-del-repositorio>
+cd AI4Devs-lab-ides-202510-RO
+```
 
-To get started with this project, follow these steps:
+### 2. Configurar la base de datos
 
-1. Clone the repo
-2. install the dependencias for frontend and backend
-```sh
-cd frontend
+Iniciar PostgreSQL con Docker:
+
+```bash
+docker-compose up -d
+```
+
+Esto iniciará una instancia de PostgreSQL en `localhost:5432` con las siguientes credenciales:
+- **Usuario:** `LTIdbUser`
+- **Contraseña:** `D1ymf8wyQEGthFR1E9xhCq`
+- **Base de datos:** `LTIdb`
+
+### 3. Configurar el Backend
+
+```bash
+cd backend
+
+# Instalar dependencias
 npm install
 
-cd ../backend
-npm install
-```
-3. Build the backend server
-```
-cd backend
-npm run build
-````
-4. Run the backend server
-```
-cd backend
-npm run dev 
+# Configurar variable de entorno (ya existe el archivo .env)
+# Verificar que contenga:
+# DATABASE_URL="postgresql://LTIdbUser:D1ymf8wyQEGthFR1E9xhCq@localhost:5432/LTIdb"
+
+# Aplicar migraciones a la base de datos
+npx prisma migrate deploy
+
+# Generar Prisma Client
+npx prisma generate
+
+# Iniciar servidor de desarrollo
+npm run dev
 ```
 
-5. In a new terminal window, build the frontend server:
-```
+El backend estará corriendo en **http://localhost:3010**
+
+### 4. Configurar el Frontend
+
+En una nueva terminal:
+
+```bash
 cd frontend
-npm run build
-```
-6. Start the frontend server
-```
-cd frontend
+
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
 npm start
 ```
 
-The backend server will be running at http://localhost:3010, and the frontend will be available at http://localhost:3000.
+El frontend estará disponible en **http://localhost:3000**
 
-## Docker y PostgreSQL
+## 📱 Uso de la Aplicación
 
-This project uses Docker to run a PostgreSQL database. Here's how to get it up and running:
+### Dashboard Principal
 
-Install Docker on your machine if you haven't done so already. You can download it here.
-Navigate to the root directory of the project in your terminal.
-Run the following command to start the Docker container:
+1. Abre tu navegador en `http://localhost:3000`
+2. Verás el dashboard del sistema ATS
+3. Click en el botón **"Añadir Candidato"**
+
+### Formulario de Candidatos
+
+**Campos obligatorios:**
+- Nombre
+- Apellido
+- Email (con validación de formato)
+
+**Campos opcionales:**
+- Teléfono
+- Dirección
+- Educación
+- Experiencia
+- Archivo CV (PDF o DOCX, máximo 5MB)
+
+**Validaciones:**
+- Email único (no se permiten duplicados)
+- Formato de email válido
+- Solo archivos PDF o DOCX para el CV
+- Tamaño máximo de archivo: 5MB
+
+### Flujo de Creación
+
+1. Completa el formulario con los datos del candidato
+2. (Opcional) Adjunta un archivo CV
+3. Click en **"Crear Candidato"**
+4. Si todo es correcto, verás un mensaje de éxito
+5. El formulario se limpiará automáticamente
+6. El candidato se guardará en la base de datos
+
+### Manejo de Errores
+
+La aplicación muestra mensajes claros para:
+- ✅ Campos obligatorios faltantes
+- ✅ Formato de email inválido
+- ✅ Email duplicado
+- ✅ Archivo muy grande
+- ✅ Tipo de archivo no permitido
+- ✅ Errores de conexión al servidor
+- ✅ Errores internos del servidor
+
+## 🔌 API Endpoints
+
+### POST `/api/candidates`
+
+Crea un nuevo candidato en el sistema.
+
+**Content-Type:** `multipart/form-data`
+
+**Body:**
 ```
+firstName: string (required)
+lastName: string (required)
+email: string (required, unique)
+phone: string (optional)
+address: string (optional)
+education: string (optional)
+experience: string (optional)
+cvFile: File (optional, PDF/DOCX, max 5MB)
+```
+
+**Respuesta exitosa (201):**
+```json
+{
+  "status": "success",
+  "message": "Candidato creado exitosamente",
+  "data": {
+    "id": 1,
+    "firstName": "Juan",
+    "lastName": "Pérez",
+    "email": "juan.perez@example.com",
+    "phone": "+34123456789",
+    "address": "Calle Mayor 123",
+    "education": "Ingeniería Informática",
+    "experience": "5 años como desarrollador",
+    "cvUrl": "/uploads/cv-1234567890-123456789.pdf",
+    "createdAt": "2025-11-16T...",
+    "updatedAt": "2025-11-16T..."
+  }
+}
+```
+
+**Respuesta de error (400):**
+```json
+{
+  "status": "error",
+  "message": "Los campos firstName, lastName y email son obligatorios"
+}
+```
+
+## 🗄️ Modelo de Base de Datos
+
+### Candidate
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id | Int | ID autoincremental (PK) |
+| firstName | String | Nombre del candidato |
+| lastName | String | Apellido del candidato |
+| email | String | Email (único) |
+| phone | String? | Teléfono (opcional) |
+| address | String? | Dirección (opcional) |
+| education | String? | Educación (opcional) |
+| experience | String? | Experiencia (opcional) |
+| cvUrl | String? | Ruta del archivo CV |
+| createdAt | DateTime | Fecha de creación |
+| updatedAt | DateTime | Fecha de actualización |
+
+## 🛠️ Comandos Útiles
+
+### Backend
+
+```bash
+# Desarrollo
+npm run dev
+
+# Build para producción
+npm run build
+
+# Ejecutar producción
+npm start
+
+# Generar Prisma Client
+npx prisma generate
+
+# Aplicar migraciones
+npx prisma migrate deploy
+
+# Ver estado de migraciones
+npx prisma migrate status
+
+# Crear nueva migración
+npx prisma migrate dev --name <nombre>
+```
+
+### Frontend
+
+```bash
+# Desarrollo
+npm start
+
+# Build para producción
+npm run build
+
+# Tests
+npm test
+```
+
+### Docker
+
+```bash
+# Iniciar PostgreSQL
 docker-compose up -d
-```
-This will start a PostgreSQL database in a Docker container. The -d flag runs the container in detached mode, meaning it runs in the background.
 
-To access the PostgreSQL database, you can use any PostgreSQL client with the following connection details:
- - Host: localhost
- - Port: 5432
- - User: postgres
- - Password: password
- - Database: mydatabase
+# Ver logs
+docker-compose logs -f db
 
-Please replace User, Password, and Database with the actual user, password, and database name specified in your .env file.
-
-To stop the Docker container, run the following command:
-```
+# Detener
 docker-compose down
-```
-# ES
-# LTI - Sistema de Seguimiento de Talento
 
-Este proyecto es una aplicación full-stack con un frontend en React y un backend en Express usando Prisma como ORM. El frontend se inicia con Create React App y el backend está escrito en TypeScript.
+# Detener y eliminar volúmenes
+docker-compose down -v
+```
+
+## 🧪 Testing
+
+```bash
+# Backend
+cd backend
+npm test
+
+# Frontend
+cd frontend
+npm test
+```
+
+## 🔧 Tecnologías Utilizadas
+
+**Backend:**
+- Express.js
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- Multer (subida de archivos)
+- CORS
+
+**Frontend:**
+- React 18
+- TypeScript
+- React Router DOM
+- CSS3
+
+**DevOps:**
+- Docker & Docker Compose
+- ts-node-dev (hot reload)
+
+## 📝 Notas Importantes
+
+1. **CORS:** El backend está configurado para aceptar peticiones desde `localhost:3000` y `localhost:3001`
+2. **Archivos CV:** Se almacenan en `backend/uploads/` con nombres únicos
+3. **Variables de entorno:** El archivo `.env` ya está configurado pero puedes personalizarlo
+4. **Migraciones:** Ya están aplicadas, pero si modificas `schema.prisma` debes crear una nueva migración
+
+## 🐛 Solución de Problemas
+
+### Puerto 3010 en uso
+```bash
+lsof -ti:3010 | xargs kill -9
+```
+
+### Puerto 3000 en uso
+```bash
+lsof -ti:3000 | xargs kill -9
+```
+
+### Error de conexión a PostgreSQL
+```bash
+# Verificar que Docker esté corriendo
+docker ps
+
+# Reiniciar contenedor
+docker-compose restart db
+```
+
+### Prisma Client desactualizado
+```bash
+cd backend
+npx prisma generate
+```
+
+## 👥 Contribuir
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE.md](LICENSE.md) para más detalles.
 
 ## Explicación de Directorios y Archivos
 

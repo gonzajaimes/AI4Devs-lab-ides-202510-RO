@@ -35,6 +35,14 @@ Además:
 El código debe estar completo, organizado y sin errores de sintaxis.
 
 ---
+# PROMPT 1.1.   Genera rutas y controladores
+Crea las carpetas backend/src/routes y backend/src/controllers 
+y dentro crea archivos vacíos: 
+- candidates.routes.ts
+- candidates.controller.ts
+
+No escribas código todavía, solo crea los archivos.
+
 
 # PROMPT 2 — Backend: Endpoint para Crear Candidato (Express + TypeScript)
 
